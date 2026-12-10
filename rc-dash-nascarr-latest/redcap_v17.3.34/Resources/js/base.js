@@ -5062,6 +5062,7 @@ function viewSmartChartFull(ob,e) {
 
 // Download file and append survey response_hash for File download field type on form/survey
 function appendRespHash(name) {
+	if (($('#'+name+'-link').attr('href') || '').includes('&survey_doc=')) return true;
 	$('#'+name+'-link').attr('href', $('#'+name+'-link').attr('href') + '&__response_hash__='+$('#form :input[name=__response_hash__]').val());
 	return true;
 }
@@ -6707,4 +6708,3 @@ function initCsvUploadUtf8Check(selector)
 		}
 	});
 }
-
