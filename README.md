@@ -7,7 +7,7 @@ Each snapshot lives in a folder named `<consortium>-<YYYYMMDD>/` (the capture da
 | Snapshot | Source | Captured |
 |---|---|---|
 | [cpic-20261002](cpic-20261002/) | https://cpic.rarediseasesnetwork.org | 2026-10-02 |
-| [rc-dash-nascarr-latest](rc-dash-nascarr-latest/) | NASCARR GALAXY Registry REDCap dashboard (https://redcap.ucdenver.edu/surveys/?__dashboard=YHT3DR8JYX4) | Daily (latest) |
+| [rc-dash-nascarr-latest](rc-dash-nascarr-latest/) | NASCARR GALAXY Registry REDCap dashboard (https://rc.rarediseasesnetwork.org/surveys/?__dashboard=88WN848JLL4) | Daily (latest) |
 
 Notes:
 - Captured with `wget --mirror`. Drupal core, theme assets, CDN libraries (Bootstrap, Font Awesome, select2, GSAP, cookiesjsr, Leaflet), the Roboto webfont, and images hosted on other rarediseasesnetwork.org hosts are stored locally (`ext/` holds files from external hosts, by hostname).

@@ -21,7 +21,7 @@ jobs:
       matrix:
         include:
           - name: nascarr
-            url: "https://redcap.ucdenver.edu/surveys/?__dashboard=YHT3DR8JYX4"
+            url: "https://rc.rarediseasesnetwork.org/surveys/?__dashboard=88WN848JLL4"
             dir: rc-dash-nascarr-latest
     steps:
       - uses: actions/checkout@v4
