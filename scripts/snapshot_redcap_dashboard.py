@@ -152,8 +152,8 @@ def main():
 
         stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         banner = (f'{BANNER_START}<div style="background:#fff8d6;border-bottom:1px solid #e0d38a;'
-                  f'padding:6px 12px;font:13px/1.4 sans-serif;color:#333">Archived snapshot of '
-                  f'<a href="{url}">{url}</a>, captured {stamp}.</div>{BANNER_END}\n')
+                  f'padding:6px 12px;font:13px/1.4 sans-serif;color:#333">Snapshot captured {stamp}.'
+                  f'</div>{BANNER_END}\n')
         html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + banner, html, count=1)
         with open(index, "w", encoding="utf-8") as fh:
             fh.write(html)
