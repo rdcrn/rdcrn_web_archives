@@ -17,13 +17,13 @@ function chkNull(val, is_branching_logic)
 	if (isNumericComma(val)) {
 		val = val.replace(',','.');
 	}
-	// If this is referenced in branching logic (as opposed to a calc field) and the value is a Missing Data Code, then return the value as-is.
-	// if (is_branching_logic && missing_data_codes_check && in_array(val, missing_data_codes)) {
-	if (missing_data_codes_check && in_array(val, missing_data_codes)) {
-		return val;
-	}
 	// Return the value as a number data type or as 'NaN'
 	return (val !== '0' && val !== 0 && (val == 'NaN' || val == '' || val==null || isNaN(val) || !isNumeric(val)) ? 'NaN' : (val*1) );
+}
+
+function chkNullText(val, is_branching_logic)
+{
+	return (val === '' || val == null) ? '' : chkNull(val, is_branching_logic);
 }
 
 // Return boolean if val is a number (integer or floating point)
@@ -1791,7 +1791,7 @@ function concat() {
 	var args = concat.arguments;
 	var items = args.length;
 	for (i = 0; i < items; i++) {
-		if (args[i] === 'NaN') args[i] = '';
+		if (args[i] === 'NaN' || Number.isNaN(args[i])) args[i] = '';
 		all += args[i]+"";
 	}
 	return all;
@@ -1804,7 +1804,7 @@ function concat_ws() {
 		return '';
 	}
 	const separator = args[0];
-	const items = Array.from(args).slice(1).filter(x => x !== '' && x !== 'NaN');
+	const items = Array.from(args).slice(1).filter(x => x !== '' && x !== 'NaN' && !Number.isNaN(x));
 	return items.join(separator);
 }
 
@@ -3571,9 +3571,9 @@ const simpleDialogOpened = {};
 function simpleDialog(content,title,id,width,onCloseJs,closeBtnTxt,okBtnJs,okBtnTxt,autoOpen,customClasses) {
 	// Hash arguments; if a same dialog is registered as open, return
 	const argsHash = fnv1aHash(arguments);
-	if (simpleDialogOpened[argsHash]) return;
-	// Mark dialog as open
-	simpleDialogOpened[argsHash] = true;
+	const cachedId = simpleDialogOpened[argsHash];
+	// A dialog can be destroyed without its close callback clearing the cache.
+	if (cachedId && $(document.getElementById(cachedId)).closest('.ui-dialog').length) return;
 	if (typeof autoOpen == 'undefined') autoOpen = true;
 	// If no id is provided, create invisible div on the fly to use as dialog container
 	var idDefined = true;
@@ -3581,6 +3581,7 @@ function simpleDialog(content,title,id,width,onCloseJs,closeBtnTxt,okBtnJs,okBtn
 		id = "popup"+Math.floor(Math.random()*10000000000000000);
 		idDefined = false;
 	}
+	simpleDialogOpened[argsHash] = id;
 	// If this DOM element doesn't exist yet, then add it and set title/content
 	if ($('#'+id).length < 1) {
 		var existInDom = false;
@@ -3883,7 +3884,7 @@ function stripos(f_haystack, f_needle, f_offset) {
 
 // Reverse a string just like PHP's strrev
 function strrev(s){
-    return s.split("").reverse().join("");
+    return String(s == null ? '' : s).split("").reverse().join("");
 }
 
 // Performs a case insensitive match of a substring in a string (used in logic)
@@ -3898,6 +3899,11 @@ function not_contain(haystack, needle) {
 
 // Replace inside a string
 function replace_text(haystack, search, replace) {
+	haystack = String(haystack == null ? '' : haystack);
+	search = String(search == null ? '' : search);
+	// Match PHP's str_replace(): an empty search term leaves the input unchanged.
+	if (search === '') return haystack;
+	replace = String(replace == null ? '' : replace);
 	return haystack.replaceAll(search, replace);
 }
 
